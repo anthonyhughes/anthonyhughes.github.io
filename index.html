@@ -7,416 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg: #f4f0e7;
-            --ink: #141414;
-            --muted: #67645e;
-            --red: #bc4338;
-            --blue: #315d99;
-            --yellow: #e1b63e;
-            --label: #9b7514;
-            --link: #315d99;
-            --card-bg: #faf7ee;
-            --cream: #f4f0e7;
-        }
-
-        [data-theme="dark"] {
-            --bg: #141414;
-            --ink: #f4f0e7;
-            --muted: #aaa69e;
-            --label: #e1b63e;
-            --link: #789fd4;
-            --card-bg: #1a1a1a;
-        }
-
-        * { box-sizing: border-box; }
-
-        html { scroll-behavior: smooth; }
-
-        body {
-            font-family: "Josefin Sans", system-ui, -apple-system, sans-serif;
-            line-height: 1.7;
-            color: var(--ink);
-            background: var(--bg);
-            margin: 0;
-            transition: background 0.3s ease, color 0.3s ease;
-        }
-
-        .mono {
-            font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-        }
-
-        a {
-            color: var(--link);
-            text-decoration: underline;
-            text-underline-offset: 3px;
-        }
-
-        a:hover { color: var(--red); }
-
-        /* ---------- top bar ---------- */
-        .topbar {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: var(--bg);
-            border-bottom: 3px solid var(--ink);
-            transition: background 0.3s ease;
-        }
-
-        .topbar-inner {
-            max-width: 860px;
-            margin: 0 auto;
-            padding: 1rem 20px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
-
-        .logo {
-            font-weight: 700;
-            font-size: 1.4rem;
-            color: var(--ink);
-            text-decoration: none;
-        }
-
-        .logo:hover { color: var(--red); }
-
-        .nav {
-            display: flex;
-            align-items: center;
-            gap: 1.4rem;
-            flex-wrap: wrap;
-        }
-
-        .nav a {
-            color: var(--ink);
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.95rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.45rem;
-        }
-
-        .nav a:hover, .nav a.active { color: var(--red); }
-
-        .nav a .shape { flex-shrink: 0; }
-
-        .theme-toggle {
-            font-family: "IBM Plex Mono", ui-monospace, monospace;
-            font-size: 0.8rem;
-            background: none;
-            border: none;
-            color: var(--ink);
-            cursor: pointer;
-            padding: 0.2rem 0;
-            border-bottom: 2px solid var(--yellow);
-        }
-
-        .theme-toggle:hover { color: var(--red); }
-
-        /* ---------- geometric shapes ---------- */
-        .shape { display: inline-block; }
-
-        .shape.circle {
-            width: 12px; height: 12px;
-            border-radius: 50%;
-            background: var(--blue);
-        }
-
-        .shape.square {
-            width: 12px; height: 12px;
-            background: var(--red);
-        }
-
-        .shape.triangle {
-            width: 0; height: 0;
-            border-left: 8px solid transparent;
-            border-right: 8px solid transparent;
-            border-bottom: 14px solid var(--yellow);
-            background: none;
-        }
-
-        /* ---------- stripe dividers ---------- */
-        .stripes {
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-            margin: 0;
-        }
-
-        .stripes span { display: block; height: 5px; }
-
-        .stripes.yr span:first-child { background: var(--yellow); }
-        .stripes.yr span:last-child { background: var(--red); }
-        .stripes.br span:first-child { background: var(--blue); }
-        .stripes.br span:last-child { background: var(--red); }
-
-        /* ---------- layout ---------- */
-        .wrap {
-            max-width: 860px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        /* ---------- hero ---------- */
-        .hero {
-            padding-block: 4rem 3.5rem;
-            display: flex;
-            gap: 2.5rem;
-            align-items: flex-start;
-        }
-
-        .hero-content { flex: 1; }
-
-        .profile-photo {
-            flex-shrink: 0;
-            width: 170px;
-            height: 170px;
-            border: 3px solid var(--ink);
-            box-shadow: 10px 10px 0 var(--red);
-            overflow: hidden;
-        }
-
-        .profile-photo img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        h1 {
-            font-size: clamp(1.6rem, 4.5vw, 2.4rem);
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.14em;
-            margin: 0 0 0.75rem 0;
-        }
-
-        .keywords {
-            font-size: 1.05rem;
-            letter-spacing: 0.08em;
-            margin-bottom: 1rem;
-        }
-
-        .hero-line { margin: 0 0 1.75rem 0; }
-
-        .btn-row {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-            margin-bottom: 1.5rem;
-        }
-
-        .btn {
-            font-family: "IBM Plex Mono", ui-monospace, monospace;
-            font-size: 0.85rem;
-            font-weight: 600;
-            text-decoration: none;
-            padding: 0.7rem 1.4rem;
-            border: 2px solid var(--ink);
-            color: var(--ink);
-            background: transparent;
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
-        }
-
-        .btn:hover {
-            transform: translate(-2px, -2px);
-            box-shadow: 4px 4px 0 var(--yellow);
-            color: var(--ink);
-        }
-
-        .btn-primary {
-            background: var(--red);
-            color: var(--cream);
-            border-color: var(--ink);
-        }
-
-        .btn-primary:hover { color: var(--cream); }
-
-        .hero-meta {
-            font-size: 0.82rem;
-            color: var(--muted);
-        }
-
-        .hero-meta a { color: var(--muted); }
-        .hero-meta a:hover { color: var(--red); }
-
-        .hero-meta .highlight {
-            color: var(--red);
-            font-weight: 600;
-        }
-
-        .social-links {
-            margin-top: 0.6rem;
-            font-size: 0.82rem;
-            color: var(--muted);
-        }
-
-        .social-links a { color: var(--muted); }
-        .social-links a:hover { color: var(--red); }
-
-        /* ---------- sections ---------- */
-        .section {
-            padding-block: 3.25rem;
-            scroll-margin-top: 90px;
-        }
-
-        h2 {
-            font-size: 1.9rem;
-            font-weight: 700;
-            margin: 0 0 0.4rem 0;
-            display: flex;
-            align-items: center;
-            gap: 0.8rem;
-        }
-
-        .h2-rule {
-            width: 76px;
-            height: 5px;
-            background: var(--yellow);
-            margin-bottom: 1.75rem;
-        }
-
-        /* ---------- cards ---------- */
-        .publication, .position, .education-item {
-            border: 2px solid var(--ink);
-            background: var(--card-bg);
-            padding: 1.2rem 1.4rem;
-            margin: 0 0 1.25rem 0;
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
-        }
-
-        .publication:hover, .position:hover, .education-item:hover {
-            transform: translate(-3px, -3px);
-        }
-
-        .publications .publication:hover { box-shadow: 6px 6px 0 var(--red); }
-        .blog .publication:hover { box-shadow: 6px 6px 0 var(--yellow); }
-        .experience .position:hover { box-shadow: 6px 6px 0 var(--blue); }
-        .education .education-item:hover { box-shadow: 6px 6px 0 var(--yellow); }
-
-        .publication-venue, .dates {
-            font-family: "IBM Plex Mono", ui-monospace, monospace;
-            font-size: 0.72rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--label);
-            margin-bottom: 0.4rem;
-        }
-
-        .publication-title, .position-title, .degree-title {
-            font-weight: 700;
-            font-size: 1.08rem;
-            margin-bottom: 0.3rem;
-        }
-
-        .publication-author, .company, .institution {
-            font-size: 0.92rem;
-            color: var(--muted);
-            margin-bottom: 0.3rem;
-        }
-
-        .publication p, .position p { margin: 0.5rem 0; font-size: 0.95rem; }
-
-        .publication-link {
-            font-family: "IBM Plex Mono", ui-monospace, monospace;
-            font-size: 0.78rem;
-            margin-top: 0.5rem;
-            word-break: break-word;
-        }
-
-        /* ---------- awards ---------- */
-        .award-item {
-            display: flex;
-            align-items: baseline;
-            gap: 0.8rem;
-            margin: 0.9rem 0;
-        }
-
-        .award-item::before {
-            content: '';
-            width: 10px;
-            height: 10px;
-            background: var(--blue);
-            flex-shrink: 0;
-            position: relative;
-            top: 1px;
-        }
-
-        .award-item:nth-child(2)::before { background: var(--red); }
-        .award-item:nth-child(3)::before {
-            width: 0; height: 0;
-            background: none;
-            border-left: 7px solid transparent;
-            border-right: 7px solid transparent;
-            border-bottom: 12px solid var(--yellow);
-        }
-
-        .award-title { font-weight: 700; }
-
-        .award-details {
-            font-family: "IBM Plex Mono", ui-monospace, monospace;
-            font-size: 0.78rem;
-            color: var(--muted);
-        }
-
-        /* ---------- footer ---------- */
-        footer {
-            padding: 2rem 20px 2.5rem 20px;
-            text-align: center;
-            font-family: "IBM Plex Mono", ui-monospace, monospace;
-            font-size: 0.78rem;
-            color: var(--muted);
-        }
-
-        /* ---------- scroll reveal ---------- */
-        .js .reveal {
-            opacity: 0;
-            transform: translateY(14px);
-            transition: opacity 0.55s ease, transform 0.55s ease;
-        }
-
-        .js .reveal.visible {
-            opacity: 1;
-            transform: none;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto; }
-            .js .reveal { opacity: 1; transform: none; transition: none; }
-            .btn, .publication, .position, .education-item { transition: none; }
-        }
-
-        /* ---------- mobile ---------- */
-        @media (max-width: 640px) {
-            .hero {
-                flex-direction: column-reverse;
-                align-items: center;
-                text-align: center;
-                padding-top: 2.5rem;
-            }
-
-            .profile-photo { width: 150px; height: 150px; }
-
-            .btn-row { justify-content: center; }
-
-            h1 { letter-spacing: 0.08em; }
-
-            h2 { font-size: 1.5rem; }
-
-            .nav { gap: 0.9rem; }
-
-            .nav a { font-size: 0.85rem; }
-
-            .award-item { flex-wrap: wrap; }
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header class="topbar">
@@ -440,14 +31,14 @@
             <div class="hero-content">
                 <h1>Anthony Hughes</h1>
                 <div class="keywords">ml security · privacy · ai safety</div>
-                <p class="hero-line">PhD student at the University of Sheffield, about to join Arcadia Impact as an Alignment Researcher.</p>
+                <p class="hero-line">PhD student at the University of Sheffield and Alignment Researcher at Arcadia Impact.</p>
 
                 <div class="btn-row">
                     <a class="btn btn-primary" href="docs/anthony_hughes_cv.pdf">download cv</a>
                     <a class="btn" id="email-btn" href="#">email</a>
                 </div>
 
-                <div class="hero-meta mono">ph.d. @ <a href="https://www.sheffield.ac.uk/">sheffield</a> ('24–'27) · <span class="highlight">joining arcadia impact</span></div>
+                <div class="hero-meta mono">ph.d. @ <a href="https://www.sheffield.ac.uk/">sheffield</a> ('24–'27) · <span class="highlight">alignment researcher @ arcadia impact</span></div>
                 <div class="social-links mono">
                     <a href="https://scholar.google.com/citations?user=5uAqgwIAAAAJ&hl=en" target="_blank">scholar</a> ·
                     <a href="https://github.com/anthonyhughes" target="_blank">github</a> ·
@@ -467,10 +58,8 @@
             <div class="h2-rule"></div>
 
             <p>I'm a Ph.D. student at the <a href="https://www.sheffield.ac.uk/">University of Sheffield</a>, supported by a <a href="https://slt-cdt.sheffield.ac.uk/home">UKRI scholarship</a> and supervised by <a href="https://sheffield.ac.uk/cs/people/academic/ning-ma">Ning Ma</a> and <a href="https://nikosaletras.com/">Nikos Aletras</a>.
-                I'm about to join <a href="https://www.arcadiaimpact.org/">Arcadia Impact</a> as an Alignment Researcher.
+                I'm also an Alignment Researcher at <a href="https://www.arcadiaimpact.org/">Arcadia Impact</a>.
                 I previously interned at the <a href="https://vectorinstitute.ai/">Vector Institute</a> with <a href="http://www.gautamkamath.com/">Gautam Kamath</a> and <a href="https://jimola.github.io/">Jacob Imola</a>, on unlearning and privacy in LLMs, and related topics.</p>
-
-            <p><strong>Research direction:</strong> I work on the security and privacy of machine learning, largely focused on the relationship between a model and its training data.</p>
 
             <p><strong>Recent work:</strong> My <a href="https://arxiv.org/abs/2412.12040">EMNLP 2025 paper</a> examines information leakage in abstractive summarisation; my <a href="https://arxiv.org/abs/2510.07452">EACL 2026 paper</a> uses activation patching and circuit discovery to understand and mitigate PII leakage in language models; and most recently I've been studying membership inference attacks against <a href="https://arxiv.org/abs/2605.22373">safety classifiers</a>. As a SPAR AI safety fellow I worked with <a href="https://andrew-draganov.github.io/">Andrew Draganov</a> on backdoor detection in LLMs, covering both black- and white-box techniques — we've written up our findings in a <a href="https://www.lesswrong.com/posts/sYyZusFbabwKwLnEr/can-we-find-whether-models-have-been-backdoored">LessWrong post</a>. Separately, I worked on building better activation probes and on whether LLMs can evade them — <a href="https://www.lesswrong.com/posts/Kmq59dMzKsxFTWAHd/we-need-good-evals-for-activation-faithfulness">blog post here</a>.</p>
         </section>
@@ -482,7 +71,7 @@
             <div class="h2-rule"></div>
 
             <div class="publication">
-                <div class="publication-venue">Under Review @ AAAI 2027</div>
+                <div class="publication-venue">AAAI 2027</div>
                 <div class="publication-title">ToxScreen: Detecting Whether an LLM Has Been Poisoned</div>
                 <div class="publication-author"><b>A Hughes</b>, N Xing, C Francel, A Kim, A Draganov</div>
                 <div class="publication-link"><a href="https://arxiv.org/pdf/2607.26849">arxiv.org/pdf/2607.26849</a></div>
@@ -496,7 +85,7 @@
             </div>
 
             <div class="publication">
-                <div class="publication-venue">Under Review @ NeurIPS 2026</div>
+                <div class="publication-venue">Under Review @ ACL 2027</div>
                 <div class="publication-title">Boundary-targeted Membership Inference Attacks on Safety Classifiers</div>
                 <div class="publication-author"><b>A Hughes</b>, A Goldberg, P Jha, A Perer, N Aletras, N Mireshghallah</div>
                 <div class="publication-link"><a href="https://arxiv.org/abs/2605.22373" target="_blank">arxiv.org/abs/2605.22373</a></div>
@@ -593,71 +182,14 @@
                 <div class="company">Cryptography, Security and Privacy Group (CrySP), University of Waterloo</div>
                 <p>Collaborators/Mentors: Vasisht Duddu, N. Asokan. Research on mechanistic approaches to understanding PII leakage in language models.</p>
             </div>
-        </section>
 
-        <div class="stripes br" aria-hidden="true"><span></span><span></span></div>
-
-        <section id="industry" class="wrap section experience reveal">
-            <h2><span class="shape square"></span>industry experience</h2>
-            <div class="h2-rule"></div>
-
-            <div class="position">
-                <div class="dates">January 2014 - November 2026</div>
-                <div class="position-title">Lead Software Engineer / NLP Engineer</div>
-                <div class="company">Data Language</div>
-                <p>Led development of NLP-based products including automated text classification SaaS, data visualization tools, and integration of language models into data platforms. Built production systems serving FTSE clients.</p>
-            </div>
-
-            <div class="position">
-                <div class="dates">June 2013 - June 2014</div>
-                <div class="position-title">Software Engineer</div>
-                <div class="company">Ontoba</div>
-                <p>Software Engineer working on services solving data silo issues with linked data.</p>
-            </div>
-
-            <div class="position">
-                <div class="dates">July 2011 - September 2012</div>
-                <div class="position-title">Software Engineer (Internship)</div>
-                <div class="company">Press Association</div>
-                <p>Worked on a new digital platform centered around semantic web technologies.</p>
-            </div>
-        </section>
-
-        <div class="stripes yr" aria-hidden="true"><span></span><span></span></div>
-
-        <section id="education" class="wrap section education reveal">
-            <h2><span class="shape triangle"></span>education</h2>
-            <div class="h2-rule"></div>
-
-            <div class="education-item">
-                <div class="dates">2024 - Current</div>
-                <div class="degree-title">PhD Computer Science</div>
-                <div class="institution">University of Sheffield</div>
-            </div>
-
-            <div class="education-item">
-                <div class="dates">2023 - 2024</div>
-                <div class="degree-title">PgDip Speech and Language Technologies</div>
-                <div class="institution">University of Sheffield</div>
-            </div>
-
-            <div class="education-item">
-                <div class="dates">2021 - 2023</div>
-                <div class="degree-title">MSc Computational Linguistics (Distinction)</div>
-                <div class="institution">University of Wolverhampton</div>
-            </div>
-
-            <div class="education-item">
-                <div class="dates">2009 - 2013</div>
-                <div class="degree-title">BSc Computer Science (1st Class, Hons)</div>
-                <div class="institution">Nottingham Trent University</div>
-            </div>
+            <p class="more-link mono"><a href="background.html">industry experience &amp; education →</a></p>
         </section>
 
         <div class="stripes br" aria-hidden="true"><span></span><span></span></div>
 
         <section id="awards" class="wrap section reveal">
-            <h2><span class="shape circle"></span>selected awards</h2>
+            <h2><span class="shape square"></span>selected awards</h2>
             <div class="h2-rule"></div>
 
             <div class="awards-list">
@@ -665,6 +197,13 @@
                     <div>
                         <div class="award-title">UKRI PhD Scholarship</div>
                         <div class="award-details">University of Sheffield, 2023-2027</div>
+                    </div>
+                </div>
+
+                <div class="award-item">
+                    <div>
+                        <div class="award-title">BlueDot Rapid Grant</div>
+                        <div class="award-details">June 2026 - October 2026</div>
                     </div>
                 </div>
 

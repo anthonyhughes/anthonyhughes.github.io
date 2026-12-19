@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Background · Anthony Hughes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="logo" href="index.html">ahughes.</a>
+            <nav class="nav">
+                <a href="index.html#about"><span class="shape circle"></span>about</a>
+                <a href="index.html#publications"><span class="shape square"></span>publications</a>
+                <a href="index.html#blog"><span class="shape triangle"></span>blog</a>
+                <a href="index.html#experience"><span class="shape circle"></span>experience</a>
+                <a href="docs/anthony_hughes_cv.pdf">cv ↗</a>
+                <button class="theme-toggle" aria-label="Toggle dark mode">theme /light</button>
+            </nav>
+        </div>
+    </header>
+
+    <div class="stripes yr" aria-hidden="true"><span></span><span></span></div>
+
+    <main>
+        <section class="wrap page-intro">
+            <h1>Background</h1>
+            <p>Industry experience and education.</p>
+            <p class="back-link mono"><a href="index.html">← home</a></p>
+        </section>
+
+        <div class="stripes br" aria-hidden="true"><span></span><span></span></div>
+
+        <section id="industry" class="wrap section experience reveal">
+            <h2><span class="shape square"></span>industry experience</h2>
+            <div class="h2-rule"></div>
+
+            <div class="position">
+                <div class="dates">January 2014 - November 2026</div>
+                <div class="position-title">Lead Software Engineer / NLP Engineer</div>
+                <div class="company">Data Language</div>
+                <p>Led development of NLP-based products including automated text classification SaaS, data visualization tools, and integration of language models into data platforms. Built production systems serving FTSE clients.</p>
+            </div>
+
+            <div class="position">
+                <div class="dates">June 2013 - June 2014</div>
+                <div class="position-title">Software Engineer</div>
+                <div class="company">Ontoba</div>
+                <p>Software Engineer working on services solving data silo issues with linked data.</p>
+            </div>
+
+            <div class="position">
+                <div class="dates">July 2011 - September 2012</div>
+                <div class="position-title">Software Engineer (Internship)</div>
+                <div class="company">Press Association</div>
+                <p>Worked on a new digital platform centered around semantic web technologies.</p>
+            </div>
+        </section>
+
+        <div class="stripes yr" aria-hidden="true"><span></span><span></span></div>
+
+        <section id="education" class="wrap section education reveal">
+            <h2><span class="shape triangle"></span>education</h2>
+            <div class="h2-rule"></div>
+
+            <div class="education-item">
+                <div class="dates">2024 - Current</div>
+                <div class="degree-title">PhD Computer Science</div>
+                <div class="institution">University of Sheffield</div>
+            </div>
+
+            <div class="education-item">
+                <div class="dates">2023 - 2024</div>
+                <div class="degree-title">PgDip Speech and Language Technologies</div>
+                <div class="institution">University of Sheffield</div>
+            </div>
+
+            <div class="education-item">
+                <div class="dates">2021 - 2023</div>
+                <div class="degree-title">MSc Computational Linguistics (Distinction)</div>
+                <div class="institution">University of Wolverhampton</div>
+            </div>
+
+            <div class="education-item">
+                <div class="dates">2009 - 2013</div>
+                <div class="degree-title">BSc Computer Science (1st Class, Hons)</div>
+                <div class="institution">Nottingham Trent University</div>
+            </div>
+        </section>
+    </main>
+
+    <div class="stripes br" aria-hidden="true"><span></span><span></span></div>
+
+    <footer>
+        built with plain html &amp; a little curiosity · sheffield, uk
+    </footer>
+
+    <script>
+        document.documentElement.classList.add('js');
+
+        // Theme toggle (defaults to system preference, remembers choice)
+        const toggle = document.querySelector('.theme-toggle');
+        const html = document.documentElement;
+
+        function applyTheme(theme) {
+            html.setAttribute('data-theme', theme);
+            toggle.textContent = 'theme /' + theme;
+        }
+
+        const stored = localStorage.getItem('theme');
+        if (stored) {
+            applyTheme(stored);
+        } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            applyTheme('dark');
+        } else {
+            applyTheme('light');
+        }
+
+        toggle.addEventListener('click', () => {
+            const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            applyTheme(next);
+            localStorage.setItem('theme', next);
+        });
+
+        // Scroll reveal
+        const revealObserver = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+    </script>
+</body>
+</html>
