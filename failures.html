@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Failure CV · Anthony Hughes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="logo" href="index.html">ahughes.</a>
+            <nav class="nav">
+                <a href="index.html#about"><span class="shape circle"></span>about</a>
+                <a href="index.html#publications"><span class="shape square"></span>publications</a>
+                <a href="index.html#blog"><span class="shape triangle"></span>blog</a>
+                <a href="index.html#experience"><span class="shape circle"></span>experience</a>
+                <a class="active" href="failures.html"><span class="shape square"></span>failures</a>
+                <a href="docs/anthony_hughes_cv.pdf">cv ↗</a>
+                <button class="theme-toggle" aria-label="Toggle dark mode">theme /light</button>
+            </nav>
+        </div>
+    </header>
+
+    <div class="stripes yr" aria-hidden="true"><span></span><span></span></div>
+
+    <main>
+        <section class="wrap page-intro">
+            <h1>Failure CV</h1>
+            <p>Rejection is a normal part of research, so this page records mine alongside the successes listed elsewhere.</p>
+            <p class="back-link mono"><a href="index.html">← home</a></p>
+        </section>
+
+        <div class="stripes br" aria-hidden="true"><span></span><span></span></div>
+
+        <section id="papers" class="wrap section reveal">
+            <h2><span class="shape circle"></span>conference non-publications</h2>
+            <div class="h2-rule"></div>
+
+            <ul class="failure-list">
+                <li><span class="what">One paper rejected</span><span class="when">NAACL 2025</span></li>
+                <li><span class="what">One paper rejected</span><span class="when">ICLR 2026</span></li>
+                <li><span class="what">Two papers rejected</span><span class="when">NeurIPS 2026</span></li>
+            </ul>
+        </section>
+
+        <div class="stripes yr" aria-hidden="true"><span></span><span></span></div>
+
+        <section id="fellowships" class="wrap section reveal">
+            <h2><span class="shape square"></span>fellowships and programmes I wasn't selected for</h2>
+            <div class="h2-rule"></div>
+
+            <ul class="failure-list">
+                <li><span class="what">ML4Good</span><span class="when">2025</span></li>
+                <li><span class="what">MATS</span><span class="when">Autumn 2026</span></li>
+                <li><span class="what">Frontier AI Security Residency</span><span class="when">2026</span></li>
+                <li><span class="what">ERA:AI Fellowship</span><span class="when">2026</span></li>
+                <li><span class="what">OpenAI Safety Fellowship</span><span class="when">2026</span></li>
+                <li><span class="what">Anthropic Fellows Program</span><span class="when">2026</span></li>
+                <li><span class="what">Pivotal Fellowship</span><span class="when">2026</span></li>
+            </ul>
+        </section>
+
+        <div class="stripes br" aria-hidden="true"><span></span><span></span></div>
+
+        <section id="internships" class="wrap section reveal">
+            <h2><span class="shape triangle"></span>research internships I was rejected from</h2>
+            <div class="h2-rule"></div>
+
+            <ul class="failure-list">
+                <li><span class="what">Cohere</span><span class="when">2026</span></li>
+            </ul>
+        </section>
+
+        <div class="stripes yr" aria-hidden="true"><span></span><span></span></div>
+
+        <section id="positions" class="wrap section reveal">
+            <h2><span class="shape circle"></span>research positions I was rejected from</h2>
+            <div class="h2-rule"></div>
+
+            <ul class="failure-list">
+                <li><span class="what">Apollo Research</span><span class="when">2026</span></li>
+                <li><span class="what">Google DeepMind</span><span class="when">2026</span></li>
+            </ul>
+        </section>
+    </main>
+
+    <div class="stripes br" aria-hidden="true"><span></span><span></span></div>
+
+    <script>
+        document.documentElement.classList.add('js');
+
+        // Theme toggle (defaults to system preference, remembers choice)
+        const toggle = document.querySelector('.theme-toggle');
+        const html = document.documentElement;
+
+        function applyTheme(theme) {
+            html.setAttribute('data-theme', theme);
+            toggle.textContent = 'theme /' + theme;
+        }
+
+        const stored = localStorage.getItem('theme');
+        if (stored) {
+            applyTheme(stored);
+        } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            applyTheme('dark');
+        } else {
+            applyTheme('light');
+        }
+
+        toggle.addEventListener('click', () => {
+            const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            applyTheme(next);
+            localStorage.setItem('theme', next);
+        });
+
+        // Scroll reveal
+        const revealObserver = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+    </script>
+</body>
+</html>

@@ -356,6 +356,38 @@ h2 {
     color: var(--muted);
 }
 
+/* ---------- failure cv ---------- */
+.failure-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border: 2px solid var(--ink);
+    background: var(--card-bg);
+}
+
+.failure-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1.5rem;
+    padding: 0.75rem 1.4rem;
+    border-bottom: 1px solid var(--muted);
+}
+
+.failure-list li:last-child { border-bottom: none; }
+
+.failure-list .what { font-weight: 600; }
+
+.failure-list .when {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--label);
+    white-space: nowrap;
+}
+
 /* ---------- links between pages ---------- */
 .more-link {
     font-size: 0.85rem;
